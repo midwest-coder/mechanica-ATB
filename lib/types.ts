@@ -6,6 +6,20 @@ export enum Rarity {
   LEGENDARY = 'Legendary'
 }
 
+export type SkillType = 'attack' | 'heal' | 'buff' | 'debuff';
+export type TargetType = 'single_enemy' | 'all_enemies' | 'single_ally' | 'all_allies' | 'self';
+
+export interface Skill {
+  id: string;
+  name: string;
+  type: SkillType;
+  targetType: TargetType;
+  power: number; // Multiplier for damage/heal (e.g. 1.5x)
+  cooldown: number;
+  description: string;
+  icon?: string;
+}
+
 export interface Part {
   id: string;
   name: string;
@@ -36,15 +50,16 @@ export interface Minion {
   level: number;
   hp: number;
   maxHp: number;
+  atk: number;
+  def: number;
   speed: number;
   atb: number; // 0 to 100
-  moves: string[];
+  moves: string[]; // Skill IDs
   passive?: string;
   spriteUrl: string;
   skillTree: SkillTree;
-  isAdvanced: boolean; // Controls if player input is required
+  isAdvanced: boolean;
   isOnMission: boolean;
-  position?: { x: number; y: number }; // For 2.5D grid positioning
 }
 
 export interface Blueprint {
